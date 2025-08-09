@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "Visit" ALTER COLUMN "auditionR" SET DATA TYPE TEXT,
+ALTER COLUMN "auditionL" SET DATA TYPE TEXT,
+ALTER COLUMN "visionRWithoutCorrection" SET DATA TYPE TEXT,
+ALTER COLUMN "visionLWithoutCorrection" SET DATA TYPE TEXT,
+ALTER COLUMN "visionRWithCorrection" SET DATA TYPE TEXT,
+ALTER COLUMN "visionLWithCorrection" SET DATA TYPE TEXT;

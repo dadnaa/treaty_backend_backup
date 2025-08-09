@@ -1,0 +1,439 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  
+}
+
+model User {
+  matricule     BigInt        @id
+  firstName     String
+  lastName      String
+  email         String        @unique
+  phoneNumber   String        @unique
+  password      String
+  photo         String?
+  dateOfBirth   DateTime
+  placeOfBirth  String
+  address       String
+  gender        String
+  roleName      String        @map("roleName")
+  accountStatus AccountStatus @default(ACTIVE)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  doctor        Doctor?
+  patient       Patient?
+  role          Role          @relation(fields: [roleName], references: [name])
+    notifications Notification[]
+}
+
+model Doctor {
+  userId            BigInt        @id @map("matricule")
+  specialization    String
+  yearsOfExperience Int
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  user              User          @relation(fields: [userId], references: [matricule])
+  workSchedules     WorkSchedule?
+  unavailability    Unavailability[]
+  RDV   RDV[]
+}
+model Unavailability {
+  id        Int      @id @default(autoincrement())
+  doctorId  BigInt
+  startTime DateTime
+  endTime   DateTime
+  reason    String?
+  doctor    Doctor   @relation(fields: [doctorId], references: [userId])
+   createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  @@index([doctorId, startTime])
+
+
+}
+
+model WorkSchedule {
+  id        Int      @id @default(autoincrement())
+  doctorId  BigInt    @unique
+  session   String    @default("00:15")  
+  dayOfWeek String[]  @default(["Sunday","Monday","Tuesday","Wednesday","Thursday"])
+  startTime String   @default("8:00")
+  endTime   String   @default("17:00")  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  doctor    Doctor   @relation(fields: [doctorId], references: [userId])
+}
+
+model Patient {
+  matricule      BigInt           @id @map("matricule")
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  employee       EmployeePatient?
+  MedicalRecords MedicalRecords?
+  RDV            RDV[]
+  user           User             @relation(fields: [matricule], references: [matricule])
+  student        StudentPatient?
+}
+
+model RDV{
+  id Int @id @default(autoincrement())
+  patientId BigInt
+  doctorId  BigInt
+  visit Visit?
+  status String //pending ..ect
+  date  DateTime
+  description String?
+   createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  type String? //by doctor or by patient maybe we won't need it so ne7iwha
+  patient  Patient  @relation(fields:[patientId],references:[matricule])
+  doctor   Doctor   @relation(fields:[doctorId],references:[userId])
+    @@index([doctorId, date])    
+
+
+}
+model Visit {
+  id                       Int                     @id @default(autoincrement())
+  medicalRecordId          BigInt?                          
+  RDVId                      Int?                  @unique
+
+  date                     DateTime                @default(now())
+  doctor                   String
+  weight                   Float?
+  height                   Float?
+  fitnessAptitude          Boolean?
+  fitnessReasons           String?
+  consultationPerformed    Boolean?
+  specialist               String?
+  ReasonsForConsultation   String?
+  response                 String?
+  respiratoryFunction      String?
+  circulatoryFunction      String?
+  motorFunction            String?
+  auditionR                Float?
+  auditionL                Float?
+  visionRWithoutCorrection Float?
+  visionLWithoutCorrection Float?
+  visionRWithCorrection    Float?
+  visionLWithCorrection    Float?
+  ordonnance               String?
+  Rapport                  String?
+  Rapports                  Rapport?
+  Dispense                 String? 
+  updatedAt                DateTime                @updatedAt
+  additionalTests          AdditionalTest[]
+  clinicalExams            ClinicalExam[]
+  ScreeningTestResult      ScreeningTestResult[]
+  RDV                      RDV?                     @relation(fields:[RDVId],references:[id]) 
+  medicalRecord            MedicalRecords?          @relation(fields: [medicalRecordId], references: [matricule])
+}
+model Rapport{
+  id        Int  @id @default(autoincrement())
+  visitId     Int  @unique
+  type      String?
+  appareil  String?
+  maladie   String?
+  description String?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  Visit         Visit @relation(fields:[visitId],references:[id])
+
+}
+
+
+model ScreeningTest {
+  id            Int                   @id @default(autoincrement())
+  type          ScreeningType
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  clinicalExams ClinicalExam[]
+  results       ScreeningTestResult[]
+}
+
+model ScreeningTestResult {
+  id              Int                @id @default(autoincrement())
+  screeningTestId Int
+  symptom         String[]
+  specification   String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  visitId         Int
+  screeningTest   ScreeningTest      @relation(fields: [screeningTestId], references: [id])
+  visit           Visit              @relation(fields: [visitId], references: [id])
+
+  @@unique([screeningTestId, visitId])
+}
+
+model AdditionalTest {
+  id        Int                @id @default(autoincrement())
+  visitId   Int
+  type      AdditionalTestType
+  performed String?
+  file      file[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  visit     Visit              @relation(fields: [visitId], references: [id])
+
+  @@unique([performed, visitId, type])
+}
+
+model file {
+  id Int  @id @default(autoincrement())
+  testId Int
+  type  String?
+  date String?
+  place String?
+  file  String?
+  result String?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  additionalTest     AdditionalTest              @relation(fields: [testId], references: [id])
+@@unique([testId,id])
+
+}
+model ClinicalExam {
+  id              Int              @id @default(autoincrement())
+  visitId         Int
+  type            ClinicalExamType
+  result          String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  screeningTestId Int
+  screeningTest   ScreeningTest    @relation(fields: [screeningTestId], references: [id])
+  visit           Visit            @relation(fields: [visitId], references: [id])
+
+  @@unique([screeningTestId, visitId, type])
+}
+
+model StudentPatient {
+  matricule   BigInt   @id @map("matricule")
+  yearOfStudy Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  patient     Patient  @relation(fields: [matricule], references: [matricule])
+}
+
+model EmployeePatient {
+  matricule BigInt   @id @map("matricule")
+  jobTitle  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  patient   Patient  @relation(fields: [matricule], references: [matricule])
+}
+
+model Role {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  users User[]
+}
+
+model PasswordReset {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  token     String
+  expiresAt DateTime
+}
+
+model MedicalRecords {
+  matricule                  BigInt           @id(map: "MedicalRecord_pkey")
+  bloodType                  String?
+  socialSecurityNumber       String?
+  category                   String?
+  hasCongenitalConditions    Boolean          @default(false)
+  congenitalConditions       String?
+  hasGeneralDiseases         Boolean          @default(false)
+  generalDiseases            String?
+  hasSurgeries               Boolean          @default(false)
+  surgeries                  String?
+  hasDrugAllergies           Boolean          @default(false)
+  drugAllergies              String?
+  notes                      String?
+  createdAt                  DateTime         @default(now())
+  updatedAt                  DateTime          @updatedAt
+  familySituation            String?
+  numberOfCigarettesPerDay   Int?
+  ageOfFirstUseSmoking       Int?
+  ageOfFirstUseChewing       Int?
+  ageOfFirstUseSnuff         Int?
+  numberOfBoxesPerDayChewing Int?
+  numberOfBoxesPerDaySnuff   Int?
+  exposurePeriod             Int?
+  consumesAlcohol            Boolean?
+  hasMedications             Boolean          @default(false)
+  medications                String?
+  hasOtherSubstances         Boolean          @default(false)
+  otherSubstances            String?
+  alcohol                    String?
+  tobaccoConsumption         String[]
+  Patient                    Patient          @relation(fields: [matricule], references: [matricule], map: "MedicalRecord_matricule_fkey")
+  visits                     Visit[]
+}
+
+enum TobaccoType {
+  SMOKING
+  CHEWING_TOBACCO
+  SNUFF_INHALED_TOBACCO
+  FORMER_SMOKER
+  NONE
+}
+
+enum FamilySituation {
+  SINGLE
+  MARRIED
+  DIVORCED
+  WIDOWED
+}
+
+enum CategoryType {
+  ENSEIGNANT
+  ETUDIANT
+  FONCTIONNAIRE
+}
+
+enum ReasonsForConsultation {
+  Medical_Opinion
+  Hospitalization
+  Specific_Treatment
+}
+
+enum AdditionalTestType {
+  RADIOLOGIQUES
+  BIOLOGIQUES
+  SANGUINS
+  URINAIRES
+  Viral_Hepatitis
+  AUTRES
+  HEPATITES_VIRALES
+  SYPHILIS
+  HIV
+  None
+}
+
+enum ClinicalExamType {
+  PULSE
+  BLOOD_PRESSURE
+  CYANOSIS
+  TEETH_CAVITY
+  GUM_DISEASE
+  LIVER
+  ABDOMEN
+  HERNIA
+  OTHERS
+  TESTICLES
+  BREASTS
+  RECTAL_EXAM
+  VAGINAL_EXAM
+  TREMOR
+  REFLEXES
+  ROMBERG_TEST
+  COORDINATION
+  SENSITIVITY
+  MOTOR_SKILLS
+  ROTATIONS
+  ACHILLES_REFLEX
+  OCULAR_REFLEX
+  PETECHIAE
+  PURPURA
+  SPLEEN
+  LYMPH_NODES
+  CERVICAL
+  SUBAXILLARY
+  INGUINAL
+  SUBCLAVICULAR
+  THYROID
+  MAMMARY_GLANDS
+}
+
+enum ScreeningType {
+  SkinMucous
+  Ophthalmology
+  ENT
+  Locomotor
+  Respiratory
+  Cardiovascular
+  Digestive
+  Urinary
+  Hematological
+  Endocrine
+  Psychological
+}
+
+enum ScreeningSymptom {
+  No_Issues
+  Skin_conditions
+  Tearing
+  Eye_pain
+  Spots_in_front_of_the_eyes
+  Wheezing
+  Recurrent_tonsillitis
+  Nosebleeds
+  Runny_nose
+  Muscle_pain
+  Joint_pain
+  Vertebral_pain
+  Neurological_issues
+  Cough
+  Nighttime_shortness_of_breath
+  Daytime_shortness_of_breath
+  Sputum_production
+  Chest_pain
+  Others
+  Palpitations
+  Pain_swelling
+  While_walking
+  At_rest
+  During_exertion
+  Persistent
+  Appetite
+  Transit
+  Stool
+  Vomiting
+  Heartburn
+  Rectal_bleeding
+  Abdominal_pain
+  Pollakiuria
+  Dysuria
+  Banaturia
+  BALURES_MICTIONNELLES
+  Urinary_dribbling
+  Kidney_colic
+  Regular_cycles
+  Sleep
+  Headaches
+  Dizziness
+  Fear_of_heights
+  Loss_of_consciousness
+  Paresis
+  Paresthesia
+  Bruises
+  Tendency_to_hemorrhages
+  Family_obesity
+  Family_thinness
+  ANXIETE
+  DEPRESSION
+  ADDICTIONS
+  PENSEES_SUICIDAIRES
+  COMPORTEMENT_SOCIAL
+  MEMOIRE_CONCENTRATION
+  HALLUCINATIONS_DELIRES
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+}
+model Notification {
+  id          Int      @id @default(autoincrement())
+  recipientId BigInt
+  content     String[]
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  recipient   User     @relation(fields: [recipientId], references: [matricule])
+
+  @@index([recipientId])
+}

@@ -1,0 +1,595 @@
+[2025-03-23T20:36:05.478Z] Error handling role for k.hh@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:99:33
+
+  96 for (const user of validUsers) {
+  97   try {
+  98     if (user.role === "doctor") {
+→ 99       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T20:46:45.584Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:99:33
+
+  96 for (const user of validUsers) {
+  97   try {
+  98     if (user.role === "doctor") {
+→ 99       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T20:47:32.655Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:99:33
+
+  96 for (const user of validUsers) {
+  97   try {
+  98     if (user.role === "doctor") {
+→ 99       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T20:55:38.664Z] Critical error in importUsers: existingUsers is not defined
+[2025-03-23T20:55:53.886Z] Critical error in importUsers: existingUsers is not defined
+[2025-03-23T20:57:05.988Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:105:33
+
+  102 for (const user of validUsers) {
+  103   try {
+  104     if (user.role === "doctor") {
+→ 105       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T21:00:17.124Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:105:33
+
+  102 for (const user of validUsers) {
+  103   try {
+  104     if (user.role === "doctor") {
+→ 105       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T21:02:53.619Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:104:33
+
+  101 for (const user of validUsers) {
+  102   try {
+  103     if (user.role === "doctor") {
+→ 104       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T21:07:35.200Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:102:33
+
+   99 for (const user of validUsers) {
+  100   try {
+  101     if (user.role === "doctor") {
+→ 102       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T21:09:11.230Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:103:33
+
+  100 for (const user of validUsers) {
+  101   try {
+  102     if (user.role === "doctor") {
+→ 103       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-23T21:10:09.886Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:109:33
+
+  106 for (const user of validUsers) {
+  107   try {
+  108     if (user.role === "doctor") {
+→ 109       await prisma.doctor.create(
+Unique constraint failed on the fields: (`matricule`)
+[2025-03-25T22:53:02.331Z] Error handling role for a.bouzid@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766671,
+           student: {
+             create: {
+               yearOfStudy: 2
+             }
+           },
+           employee: undefined,
+           medicalRecord: {
+             create: {
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T22:53:02.340Z] Error handling role for f.khelifi@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766672,
+           student: {
+             create: {
+               yearOfStudy: 1
+             }
+           },
+           employee: undefined,
+           medicalRecord: {
+             create: {
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T22:53:02.349Z] Error handling role for s.bensalem@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766673,
+           student: {
+             create: {
+               yearOfStudy: 3
+             }
+           },
+           employee: undefined,
+           medicalRecord: {
+             create: {
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T22:53:02.356Z] Error handling role for r.cherif@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766674,
+           student: undefined,
+           employee: {
+             create: {
+               jobTitle: "Software Engineer"
+             }
+           },
+           medicalRecord: {
+             create: {
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T22:53:02.362Z] Error handling role for m.zidane@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766675,
+           student: undefined,
+           employee: {
+             create: {
+               jobTitle: "Civil Engineer"
+             }
+           },
+           medicalRecord: {
+             create: {
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:05:38.561Z] Error handling role for a.bouzid@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766671,
+           student: {
+             create: {
+               yearOfStudy: 2
+             }
+           },
+           employee: undefined,
+           medicalRecord: {
+             create: {
+               bloodType: "b+",
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:05:38.569Z] Error handling role for f.khelifi@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766672,
+           student: {
+             create: {
+               yearOfStudy: 1
+             }
+           },
+           employee: undefined,
+           medicalRecord: {
+             create: {
+               bloodType: "b+",
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:05:38.575Z] Error handling role for s.bensalem@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766673,
+           student: {
+             create: {
+               yearOfStudy: 3
+             }
+           },
+           employee: undefined,
+           medicalRecord: {
+             create: {
+               bloodType: "b+",
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:05:38.581Z] Error handling role for r.cherif@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766674,
+           student: undefined,
+           employee: {
+             create: {
+               jobTitle: "Software Engineer"
+             }
+           },
+           medicalRecord: {
+             create: {
+               bloodType: "b+",
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:05:38.586Z] Error handling role for m.zidane@esi-sba.dz: 
+Invalid `prisma.patient.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:113:33
+
+  110     data: { userId: user.matricule, specialization: user.specialization, yearsOfExperience: user.yearsOfExperience }
+  111   });
+  112 } else if (user.role === "patient") {
+→ 113  await prisma.patient.create({
+         data: {
+           userId: 98766675,
+           student: undefined,
+           employee: {
+             create: {
+               jobTitle: "Civil Engineer"
+             }
+           },
+           medicalRecord: {
+             create: {
+               bloodType: "b+",
+       +       familySituation: FamilySituation
+             }
+           }
+         }
+       })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:08:26.874Z] Error handling role for a.bouzid@esi-sba.dz: 
+Invalid `prisma.medicalRecord.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:121:40
+
+  118   }
+  119 });
+  120 
+→ 121 await prisma.medicalRecord.create({
+        data: {
+          patientId: 98766671n,
+      +   familySituation: FamilySituation
+        }
+      })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:08:27.201Z] Error handling role for f.khelifi@esi-sba.dz: 
+Invalid `prisma.medicalRecord.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:121:40
+
+  118   }
+  119 });
+  120 
+→ 121 await prisma.medicalRecord.create({
+        data: {
+          patientId: 98766672n,
+      +   familySituation: FamilySituation
+        }
+      })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:08:27.530Z] Error handling role for s.bensalem@esi-sba.dz: 
+Invalid `prisma.medicalRecord.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:121:40
+
+  118   }
+  119 });
+  120 
+→ 121 await prisma.medicalRecord.create({
+        data: {
+          patientId: 98766673n,
+      +   familySituation: FamilySituation
+        }
+      })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:08:27.918Z] Error handling role for r.cherif@esi-sba.dz: 
+Invalid `prisma.medicalRecord.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:121:40
+
+  118   }
+  119 });
+  120 
+→ 121 await prisma.medicalRecord.create({
+        data: {
+          patientId: 98766674n,
+      +   familySituation: FamilySituation
+        }
+      })
+
+Argument `familySituation` is missing.
+[2025-03-25T23:08:28.251Z] Error handling role for m.zidane@esi-sba.dz: 
+Invalid `prisma.medicalRecord.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:121:40
+
+  118   }
+  119 });
+  120 
+→ 121 await prisma.medicalRecord.create({
+        data: {
+          patientId: 98766675n,
+      +   familySituation: FamilySituation
+        }
+      })
+
+Argument `familySituation` is missing.
+[2025-03-26T00:04:10.244Z] Critical error in importUsers: 
+Invalid `prisma.user.findMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:58:45
+
+  55   }
+  56 }
+  57 
+→ 58 const existingUsers = await prisma.user.findMany(
+Can't reach database server at `ep-wild-moon-a2m91oeh-pooler.eu-central-1.aws.neon.tech:5432`
+
+Please make sure your database server is running at `ep-wild-moon-a2m91oeh-pooler.eu-central-1.aws.neon.tech:5432`.
+[2025-04-07T13:27:13.745Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T13:30:29.543Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T13:34:27.567Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T13:34:27.687Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:109:33
+
+  106 for (const user of validUsers) {
+  107   try {
+  108     if (user.role === "doctor") {
+→ 109       await prisma.doctor.create(
+Foreign key constraint violated: `Doctor_matricule_fkey (index)`
+[2025-04-07T13:46:06.595Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T13:51:38.968Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T13:53:50.991Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:00:27.962Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:05:07.933Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:13:45.037Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:48:58.815Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:50:38.663Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:51:55.216Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:55:16.913Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:55:17.071Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:109:33
+
+  106 for (const user of validUsers) {
+  107   try {
+  108     if (user.role === "doctor") {
+→ 109       await prisma.doctor.create(
+Foreign key constraint violated: `Doctor_matricule_fkey (index)`
+[2025-04-07T14:57:41.085Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T14:57:41.157Z] Error handling role for k.h@esi-sba.dz: 
+Invalid `prisma.doctor.create()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:109:33
+
+  106 for (const user of validUsers) {
+  107   try {
+  108     if (user.role === "doctor") {
+→ 109       await prisma.doctor.create(
+Foreign key constraint violated: `Doctor_matricule_fkey (index)`
+[2025-04-07T15:01:23.430Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
+[2025-04-07T15:09:18.622Z] Database insertion error: 
+Invalid `prisma.user.createMany()` invocation in
+C:\Users\Madhoui Dadna\Desktop\treaty_backend\treaty_backend\src\services\importUsers.js:96:27
+
+  93 
+  94 if (validUsers.length > 0) {
+  95   try {
+→ 96     await prisma.user.createMany(
+Foreign key constraint violated: `User_roleName_fkey (index)`
